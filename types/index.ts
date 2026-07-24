@@ -24,6 +24,14 @@ export interface Service {
   icon: string;
 }
 
+export interface SongRequest {
+  id: string;
+  title: string;
+  artist: string;
+  from?: string;
+  createdAt: string;
+}
+
 export interface GalleryItem {
   id: string;
   type: "photo" | "video";

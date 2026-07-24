@@ -5,6 +5,7 @@ import { SITE } from "@/constants";
 import { AnimatedSection, SectionHeading } from "@/components/ui/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { SongRequestsBoard } from "@/components/sections/song-requests";
 
 const lightServices = [
   {
@@ -67,8 +68,10 @@ export function Services() {
           })}
         </div>
 
-        <div className="mt-10 text-center">
-          <Button asChild variant="outline">
+        <SongRequestsBoard />
+
+        <div className="mt-8 text-center">
+          <Button asChild variant="outline" size="sm">
             <a href={`mailto:${SITE.email}`}>Escríbenos</a>
           </Button>
         </div>
