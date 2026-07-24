@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Logo ROV — verdes vivos */
+  --rov-green: #1a4d0e;
+  --rov-green-mid: #2e7d1a;
+  --rov-green-bright: #4f9e28;
+  --rov-green-glow: #6bb82e;
+  --rov-green-lime: #8fd63a;
+  --rov-green-soft: #eaf6e2;
+
+  /* Luz / esperanza — no negro */
+  --rov-ink: #12220f;
+  --rov-muted: #5a6f52;
+  --rov-line: rgba(26, 77, 14, 0.12);
+  --rov-paper: #f8fcf5;
+  --rov-mist: #eef7e8;
+  --rov-leaf: #d8edd0;
+  --rov-white: #ffffff;
+
+  --background: var(--rov-paper);
+  --foreground: var(--rov-ink);
+  --card: var(--rov-white);
+  --card-foreground: var(--rov-ink);
+  --primary: var(--rov-green-mid);
+  --primary-foreground: var(--rov-white);
+  --secondary: var(--rov-mist);
+  --secondary-foreground: var(--rov-ink);
+  --accent: var(--rov-green-bright);
+  --accent-foreground: var(--rov-white);
+  --muted: var(--rov-mist);
+  --muted-foreground: var(--rov-muted);
+  --border: var(--rov-line);
+  --input: rgba(26, 77, 14, 0.1);
+  --ring: var(--rov-green-bright);
+  --radius: 0.75rem;
+
+  /* aliases usados en componentes */
+  --rov-black: var(--rov-ink);
+  --rov-dark: var(--rov-mist);
+  --rov-surface: var(--rov-leaf);
+  --rov-card: var(--rov-white);
+  --rov-gold: var(--rov-green-bright);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rov-green: var(--rov-green);
+  --color-rov-green-mid: var(--rov-green-mid);
+  --color-rov-green-bright: var(--rov-green-bright);
+  --color-rov-green-glow: var(--rov-green-glow);
+  --color-rov-green-lime: var(--rov-green-lime);
+  --color-rov-green-soft: var(--rov-green-soft);
+  --color-rov-ink: var(--rov-ink);
+  --color-rov-muted: var(--rov-muted);
+  --color-rov-paper: var(--rov-paper);
+  --color-rov-mist: var(--rov-mist);
+  --color-rov-leaf: var(--rov-leaf);
+  --color-rov-white: var(--rov-white);
+  --color-rov-line: var(--rov-line);
+  --color-rov-black: var(--rov-ink);
+  --color-rov-dark: var(--rov-mist);
+  --color-rov-surface: var(--rov-leaf);
+  --color-rov-card: var(--rov-white);
+  --color-rov-gold: var(--rov-green-bright);
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-playfair);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background: var(--rov-paper);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -15%, rgba(143, 214, 58, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 20%, rgba(216, 237, 208, 0.7) 0%, transparent 50%),
+    radial-gradient(ellipse 45% 35% at 0% 80%, rgba(238, 247, 232, 0.9) 0%, transparent 50%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(26, 77, 14, 0.1);
+}
+
+.text-gradient-green {
+  background: linear-gradient(135deg, #8fd63a 0%, #4f9e28 45%, #1a4d0e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-padding {
+  @apply px-4 py-20 sm:px-6 lg:px-8 lg:py-28;
+}
+
+.container-rov {
+  @apply mx-auto max-w-7xl;
+}
+
+.section-alt {
+  background: linear-gradient(180deg, var(--rov-mist) 0%, var(--rov-leaf) 100%);
+}
+
+.chalkboard {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(143, 214, 58, 0.12), transparent 50%),
+    linear-gradient(160deg, #1a4d0e 0%, #2e7d1a 55%, #1a4d0e 100%);
+  border: 3px solid rgba(143, 214, 58, 0.35);
+  box-shadow: 0 20px 50px rgba(26, 77, 14, 0.15);
+  color: #eaf6e2;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eef7e8 25%, #d8edd0 50%, #eef7e8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
 }
